@@ -1,4 +1,4 @@
-package service;
+package model.service;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -6,16 +6,20 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.List;
 
 public class VideoProcessor 
 {
+    // LocalTime.toString() bỏ giây khi = 0 ("00:05"), FFmpeg sẽ hiểu nhầm thành 5 giây
+    private static final DateTimeFormatter FFMPEG_TIME = DateTimeFormatter.ofPattern("HH:mm:ss.SSS");
+
     public static File cutVideo(File inputFile, LocalTime startTime, LocalTime endTime, String outputPath) throws IOException {
         String command = String.format("ffmpeg -i \"%s\" -ss %s -to %s -c copy \"%s\"",
                 inputFile.getAbsolutePath(),
-                startTime.toString(),
-                endTime.toString(),
+                startTime.format(FFMPEG_TIME),
+                endTime.format(FFMPEG_TIME),
                 outputPath);
 
         executeCommand(command);

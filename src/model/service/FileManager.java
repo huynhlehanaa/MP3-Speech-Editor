@@ -1,9 +1,9 @@
-package service;
+package model.service;
 
 import java.io.File;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import dao.AudioFileDAO;
+import model.dao.AudioFileDAO;
 import model.AudioFile;
 import java.time.LocalDateTime;
 
