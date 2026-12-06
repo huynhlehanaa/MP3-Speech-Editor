@@ -1,0 +1,7 @@
+# Mẫu cấu hình kết nối SQL Server.
+# Sao chép file này thành "db.properties" (cùng thư mục) rồi điền thông tin của máy bạn.
+# db.properties đã nằm trong .gitignore nên mật khẩu không bị đưa lên git.
+
+db.url=jdbc:sqlserver://localhost;databaseName=MP3Editor;encrypt=true;trustServerCertificate=true;
+db.user=sa
+db.password=your_password_here

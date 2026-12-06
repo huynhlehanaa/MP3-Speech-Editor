@@ -84,7 +84,17 @@ CREATE TABLE MergedFileSegment (
 );
 ```
 
-Sau đó sửa chuỗi kết nối (server, user, password) trong [`src/model/dao/DatabaseConnection.java`](src/model/dao/DatabaseConnection.java) cho đúng máy của bạn.
+Sau đó cấu hình kết nối: sao chép [`db.properties.example`](db.properties.example) thành **`db.properties`** ở thư mục gốc project rồi điền thông tin máy của bạn:
+
+```properties
+db.url=jdbc:sqlserver://localhost;databaseName=MP3Editor;encrypt=true;trustServerCertificate=true;
+db.user=sa
+db.password=mat_khau_cua_ban
+```
+
+- `db.properties` đã nằm trong `.gitignore`, nên mật khẩu không bị đưa lên git.
+- Ứng dụng tìm file này trong thư mục chạy; khi chạy từ Eclipse, đó là thư mục gốc project. Muốn dùng file ở chỗ khác, thêm tham số JVM `-Ddb.config=D:\duong\dan\db.properties`.
+- Nếu thiếu file hoặc thiếu khoá, ứng dụng báo lỗi kèm đường dẫn file mà nó đang tìm.
 
 ### 3. Thư mục xuất file ghép
 

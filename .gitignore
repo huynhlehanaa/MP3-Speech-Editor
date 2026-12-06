@@ -22,3 +22,6 @@ Thumbs.db
  
 # IntelliJ project files 
 .idea/ 
+
+# Cấu hình CSDL chứa mật khẩu (dùng db.properties.example làm mẫu)
+db.properties
